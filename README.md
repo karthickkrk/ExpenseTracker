@@ -1,32 +1,48 @@
-# React + TypeScript + Vite
+# Expense Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Full-stack expense tracker — React 19 + Vite + TypeScript frontend with a Node.js + Express backend.
 
-Currently, two official plugins are available:
+## Project Structure
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```
+expense-tracker/
+├── client/       # React 19 + Vite + TypeScript frontend
+└── server/       # Node.js + Express + TypeScript backend (coming soon)
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Tech Stack
+
+### Client
+- React 19, Vite, TypeScript
+- Tailwind CSS v4
+- Redux Toolkit
+- TanStack Query
+- ESLint 9, Prettier, Husky, lint-staged
+
+### Server
+- Node.js, Express, TypeScript
+- (Database & API — coming soon)
+
+## Getting Started
+
+```bash
+# Install all dependencies
+npm run install:all
+
+# Run client dev server
+npm run dev:client
+
+# Run server dev server
+npm run dev:server
+```
+
+## Scripts
+
+| Script | Description |
+|---|---|
+| `npm run dev:client` | Start frontend dev server |
+| `npm run dev:server` | Start backend dev server |
+| `npm run build:client` | Build frontend for production |
+| `npm run build:server` | Build backend |
+| `npm run lint` | Run ESLint on client |
+| `npm run format` | Format client code with Prettier |
