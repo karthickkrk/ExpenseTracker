@@ -8,11 +8,15 @@ interface Props {
 
 export const ExpenseList = ({ expenses, onDelete }: Props) => {
   if (expenses.length === 0) {
-    return <p className="empty-state">No expenses yet. Add one above!</p>;
+    return (
+      <p className="text-center text-gray-400 bg-white rounded-2xl py-10 shadow-sm">
+        No expenses yet. Add one above!
+      </p>
+    );
   }
 
   return (
-    <div className="expense-list">
+    <div className="flex flex-col gap-2.5">
       {expenses.map((expense) => (
         <ExpenseItem key={expense.id} expense={expense} onDelete={onDelete} />
       ))}

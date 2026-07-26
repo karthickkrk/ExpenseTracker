@@ -21,6 +21,9 @@ const defaultForm: ExpenseFormData = {
   date: new Date().toISOString().split("T")[0],
 };
 
+const inputClass =
+  "w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm bg-gray-50 outline-none focus:border-indigo-500 focus:bg-white transition";
+
 export const ExpenseForm = ({ onAdd }: Props) => {
   const [form, setForm] = useState<ExpenseFormData>(defaultForm);
   const [error, setError] = useState("");
@@ -39,15 +42,19 @@ export const ExpenseForm = ({ onAdd }: Props) => {
   };
 
   return (
-    <form className="expense-form" onSubmit={handleSubmit}>
-      <h2>Add Expense</h2>
-      {error && <p className="form-error">{error}</p>}
-      <div className="form-grid">
+    <form
+      onSubmit={handleSubmit}
+      className="bg-white rounded-2xl p-6 shadow-sm flex flex-col gap-4"
+    >
+      <h2 className="text-base font-semibold text-gray-900">Add Expense</h2>
+      {error && <p className="text-red-500 text-sm">{error}</p>}
+      <div className="grid grid-cols-2 gap-3">
         <input
           name="title"
           placeholder="Expense title"
           value={form.title}
           onChange={handleChange}
+          className={inputClass}
         />
         <input
           name="amount"
@@ -57,17 +64,32 @@ export const ExpenseForm = ({ onAdd }: Props) => {
           step="0.01"
           value={form.amount}
           onChange={handleChange}
+          className={inputClass}
         />
-        <select name="category" value={form.category} onChange={handleChange}>
+        <select
+          name="category"
+          value={form.category}
+          onChange={handleChange}
+          className={inputClass}
+        >
           {CATEGORIES.map((cat) => (
             <option key={cat} value={cat}>
               {cat}
             </option>
           ))}
         </select>
-        <input name="date" type="date" value={form.date} onChange={handleChange} />
+        <input
+          name="date"
+          type="date"
+          value={form.date}
+          onChange={handleChange}
+          className={inputClass}
+        />
       </div>
-      <button type="submit" className="btn-primary">
+      <button
+        type="submit"
+        className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 rounded-lg transition cursor-pointer"
+      >
         Add Expense
       </button>
     </form>

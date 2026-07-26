@@ -3,6 +3,7 @@ import type { Expense, ExpenseFormData } from "../types/expense";
 import { generateId } from "../utils/helpers";
 
 const STORAGE_KEY = "expense-tracker-data";
+const BUDGET_KEY = "expense-tracker-budget";
 
 export const useExpenses = () => {
   const [expenses, setExpenses] = useState<Expense[]>(() => {
@@ -10,9 +11,19 @@ export const useExpenses = () => {
     return stored ? JSON.parse(stored) : [];
   });
 
+  const [baseAmount, setBaseAmountState] = useState<number>(() => {
+    const stored = localStorage.getItem(BUDGET_KEY);
+    return stored ? parseFloat(stored) : 0;
+  });
+
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(expenses));
   }, [expenses]);
+
+  const setBaseAmount = (amount: number) => {
+    setBaseAmountState(amount);
+    localStorage.setItem(BUDGET_KEY, String(amount));
+  };
 
   const addExpense = (data: ExpenseFormData) => {
     const newExpense: Expense = {
@@ -30,6 +41,7 @@ export const useExpenses = () => {
   };
 
   const totalAmount = expenses.reduce((sum, e) => sum + e.amount, 0);
+  const balance = baseAmount - totalAmount;
 
-  return { expenses, addExpense, deleteExpense, totalAmount };
+  return { expenses, addExpense, deleteExpense, totalAmount, baseAmount, setBaseAmount, balance };
 };
