@@ -11,10 +11,12 @@ export const useExpenses = () => {
   const dispatch = useAppDispatch();
   const baseAmount = useAppSelector((s) => s.expenses.baseAmount);
 
-  const { data: expenses = [], isLoading } = useQuery({
+  const { data: rawExpenses = [], isLoading } = useQuery({
     queryKey: QUERY_KEY,
     queryFn: api.getAll,
   });
+
+  const expenses = rawExpenses.map((e) => ({ ...e, amount: Number(e.amount) }));
 
   const totalAmount = expenses.reduce((sum, e) => sum + e.amount, 0);
   const balance = baseAmount - totalAmount;
