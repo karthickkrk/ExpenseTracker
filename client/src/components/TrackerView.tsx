@@ -32,9 +32,10 @@ const TABS: { key: Tab; label: string }[] = [
 interface Props {
   expenses: Expense[];
   onDelete: (id: string) => void;
+  onEdit: (expense: Expense) => void;
 }
 
-export const TrackerView = ({ expenses, onDelete }: Props) => {
+export const TrackerView = ({ expenses, onDelete, onEdit }: Props) => {
   const [tab, setTab] = useState<Tab>("daily");
 
   const grouped = (() => {
@@ -67,15 +68,15 @@ export const TrackerView = ({ expenses, onDelete }: Props) => {
 
   return (
     <section>
-      <h2 className="text-lg font-semibold text-gray-900 mb-3">Expense Tracker</h2>
+      <h2 className="text-base sm:text-lg font-semibold text-gray-900 mb-3">Expense History</h2>
 
-      {/* Tabs */}
-      <div className="flex gap-2 mb-4 bg-white rounded-2xl p-1.5 shadow-sm">
+      {/* Tabs — scrollable on very small screens */}
+      <div className="flex gap-1.5 sm:gap-2 mb-4 bg-white rounded-2xl p-1.5 shadow-sm overflow-x-auto">
         {TABS.map(({ key, label }) => (
           <button
             key={key}
             onClick={() => setTab(key)}
-            className={`flex-1 py-2 rounded-xl text-sm font-semibold transition cursor-pointer ${
+            className={`flex-1 min-w-[60px] py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer whitespace-nowrap ${
               tab === key
                 ? "bg-indigo-600 text-white shadow"
                 : "text-gray-500 hover:text-indigo-600"
@@ -86,13 +87,12 @@ export const TrackerView = ({ expenses, onDelete }: Props) => {
         ))}
       </div>
 
-      {/* Groups */}
       {sortedKeys.length === 0 ? (
-        <p className="text-center text-gray-400 bg-white rounded-2xl py-10 shadow-sm">
+        <p className="text-center text-gray-400 bg-white rounded-2xl py-10 shadow-sm text-sm">
           No expenses found.
         </p>
       ) : (
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-3 sm:gap-4">
           {sortedKeys.map((key) => {
             const items = grouped[key];
             const periodTotal = items.reduce((sum, e) => sum + e.amount, 0);
@@ -100,9 +100,11 @@ export const TrackerView = ({ expenses, onDelete }: Props) => {
             return (
               <div key={key} className="bg-white rounded-2xl shadow-sm overflow-hidden">
                 {/* Period Header */}
-                <div className="flex items-center justify-between px-4 py-3 bg-gray-50 border-b border-gray-100">
-                  <span className="text-sm font-semibold text-gray-700">{getLabel(key)}</span>
-                  <span className="text-sm font-bold text-indigo-600">
+                <div className="flex items-center justify-between px-3 sm:px-4 py-2.5 sm:py-3 bg-gray-50 border-b border-gray-100">
+                  <span className="text-xs sm:text-sm font-semibold text-gray-700">
+                    {getLabel(key)}
+                  </span>
+                  <span className="text-xs sm:text-sm font-bold text-indigo-600">
                     {formatCurrency(periodTotal)}
                   </span>
                 </div>
@@ -112,30 +114,39 @@ export const TrackerView = ({ expenses, onDelete }: Props) => {
                   {items.map((expense) => (
                     <div
                       key={expense.id}
-                      className="flex items-center gap-3 px-4 py-3 hover:bg-gray-50 transition"
+                      className="flex items-center gap-2 sm:gap-3 px-3 sm:px-4 py-2.5 sm:py-3 hover:bg-gray-50 transition"
                     >
-                      <span className="text-xl w-8 text-center">
+                      <span className="text-lg sm:text-xl w-7 sm:w-8 text-center shrink-0">
                         {CATEGORY_ICONS[expense.category]}
                       </span>
                       <div className="flex-1 min-w-0">
-                        <p className="text-sm font-medium text-gray-900 truncate">
+                        <p className="text-xs sm:text-sm font-medium text-gray-900 truncate">
                           {expense.title}
                         </p>
-                        <p className="text-xs text-gray-400 mt-0.5">
+                        <p className="text-[10px] sm:text-xs text-gray-400 mt-0.5">
                           {expense.category}
                           {tab !== "daily" && ` · ${formatDate(expense.date)}`}
                         </p>
                       </div>
-                      <span className="text-sm font-bold text-red-500 whitespace-nowrap">
+                      <span className="text-xs sm:text-sm font-bold text-red-500 whitespace-nowrap">
                         {formatCurrency(expense.amount)}
                       </span>
-                      <button
-                        onClick={() => onDelete(expense.id)}
-                        aria-label="Delete"
-                        className="text-gray-300 hover:text-red-500 hover:bg-red-50 text-xs px-2 py-1 rounded-lg transition cursor-pointer"
-                      >
-                        ✕
-                      </button>
+                      <div className="flex items-center gap-0.5 sm:gap-1 shrink-0">
+                        <button
+                          onClick={() => onEdit(expense)}
+                          aria-label="Edit"
+                          className="text-gray-300 hover:text-indigo-500 hover:bg-indigo-50 text-xs p-1.5 rounded-lg transition cursor-pointer"
+                        >
+                          ✎
+                        </button>
+                        <button
+                          onClick={() => onDelete(expense.id)}
+                          aria-label="Delete"
+                          className="text-gray-300 hover:text-red-500 hover:bg-red-50 text-xs p-1.5 rounded-lg transition cursor-pointer"
+                        >
+                          ✕
+                        </button>
+                      </div>
                     </div>
                   ))}
                 </div>

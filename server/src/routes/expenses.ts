@@ -1,10 +1,16 @@
 import { Router } from "express";
+import {
+  getExpenses,
+  createExpense,
+  updateExpense,
+  deleteExpense,
+} from "../controllers/expenseController.js";
 
 const router = Router();
 
-// GET /api/expenses
-router.get("/", (_req, res) => {
-  res.json({ message: "Expense routes — coming soon" });
-});
+router.get("/", getExpenses);
+router.post("/", createExpense);
+router.put("/:id", updateExpense);
+router.delete("/:id", deleteExpense);
 
 export default router;
