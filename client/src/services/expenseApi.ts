@@ -1,6 +1,8 @@
 import type { Expense, ExpenseFormData } from "../types/expense";
 
-const BASE = "http://localhost:5000/api/expenses";
+const BASE = import.meta.env.VITE_API_URL
+  ? `${import.meta.env.VITE_API_URL}/api/expenses`
+  : "http://localhost:5000/api/expenses";
 
 export const api = {
   getAll: (): Promise<Expense[]> => fetch(BASE).then((r) => r.json()),
