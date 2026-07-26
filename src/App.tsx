@@ -1,7 +1,7 @@
 import { useExpenses } from "./hooks/useExpenses";
 import { ExpenseForm } from "./components/ExpenseForm";
-import { ExpenseList } from "./components/ExpenseList";
 import { Summary } from "./components/Summary";
+import { TrackerView } from "./components/TrackerView";
 
 function App() {
   const { expenses, addExpense, deleteExpense, totalAmount, baseAmount, setBaseAmount, balance } =
@@ -23,10 +23,7 @@ function App() {
             onSetBaseAmount={setBaseAmount}
           />
           <ExpenseForm onAdd={addExpense} />
-          <section>
-            <h2 className="text-lg font-semibold text-gray-900 mb-3">Recent Expenses</h2>
-            <ExpenseList expenses={expenses} onDelete={deleteExpense} />
-          </section>
+          <TrackerView expenses={expenses} onDelete={deleteExpense} />
         </main>
       </div>
     </div>
