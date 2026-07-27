@@ -11,7 +11,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "preview": "vite preview",
-    "prepare": "husky"
+    "prepare": "node -e \"process.env.CI || process.env.RENDER ? null : require('child_process').execSync('husky', {stdio:'inherit'})\""
   },
   "lint-staged": {
     "*.{ts,tsx}": [
@@ -29,7 +29,6 @@
     "@tanstack/react-query": "^5.101.4",
     "@tanstack/react-query-devtools": "^5.101.4",
     "chart.js": "^4.5.1",
-    "expense-tracker-monorepo": "file:..",
     "jspdf": "^4.2.1",
     "jspdf-autotable": "^5.0.8",
     "react": "^19.2.7",
