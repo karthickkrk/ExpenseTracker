@@ -27,8 +27,10 @@
     "@tailwindcss/vite": "^4.3.3",
     "@tanstack/react-query": "^5.101.4",
     "@tanstack/react-query-devtools": "^5.101.4",
+    "chart.js": "^4.5.1",
     "expense-tracker-monorepo": "file:..",
     "react": "^19.2.7",
+    "react-chartjs-2": "^5.3.1",
     "react-dom": "^19.2.7",
     "react-redux": "^9.3.0",
     "tailwindcss": "^4.3.3"

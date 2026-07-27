@@ -3,6 +3,7 @@ import { useExpenses } from "./hooks/useExpenses";
 import { ExpenseForm } from "./components/ExpenseForm";
 import { Summary } from "./components/Summary";
 import { TrackerView } from "./components/TrackerView";
+import { Reports } from "./components/Reports";
 import type { Expense } from "./types/expense";
 
 function App() {
@@ -29,7 +30,7 @@ function App() {
     <div className="min-h-screen bg-gray-100">
       {/* Header */}
       <header className="bg-white shadow-sm sticky top-0 z-10">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <span className="text-2xl">💰</span>
             <h1 className="text-xl sm:text-2xl font-bold text-gray-900">Expense Tracker</h1>
@@ -43,7 +44,7 @@ function App() {
         {/* Desktop: 2-column | Mobile: stacked */}
         <div className="flex flex-col lg:flex-row gap-6">
           {/* Left column — Summary + Form */}
-          <aside className="w-full lg:w-96 xl:w-[500px] flex flex-col gap-5 lg:sticky lg:top-24 lg:self-start">
+          <aside className="w-full lg:w-[600px]  flex flex-col gap-5 lg:sticky lg:top-24 lg:self-start">
             <Summary
               expenses={expenses}
               total={totalAmount}
@@ -66,7 +67,10 @@ function App() {
                 <p className="text-gray-400 text-sm">Loading expenses...</p>
               </div>
             ) : (
-              <TrackerView expenses={expenses} onDelete={deleteExpense} onEdit={handleEdit} />
+              <div className="flex flex-col gap-6">
+                <TrackerView expenses={expenses} onDelete={deleteExpense} onEdit={handleEdit} />
+                <Reports expenses={expenses} />
+              </div>
             )}
           </main>
         </div>

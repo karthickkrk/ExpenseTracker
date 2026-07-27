@@ -111,11 +111,11 @@ export const Summary = ({ expenses, total, baseAmount, balance, onSetBaseAmount 
           </p>
         </div>
 
-        <div className="bg-white rounded-2xl p-3 sm:p-5 text-center shadow-sm">
-          <p className="text-[10px] sm:text-xs uppercase tracking-widest text-gray-400 mb-1 sm:mb-2">
+        <div className="bg-violet-400 rounded-2xl p-3 sm:p-5 text-center shadow-sm">
+          <p className="text-[10px] sm:text-xs uppercase tracking-widest text-violet-100 mb-1 sm:mb-2">
             Top
           </p>
-          <p className="text-base sm:text-xl font-bold text-gray-800 leading-tight truncate px-1">
+          <p className="text-base sm:text-xl font-bold text-white leading-tight truncate px-1">
             {topCategory ? (topCategory[0] as Category) : "—"}
           </p>
         </div>

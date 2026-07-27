@@ -68,8 +68,6 @@ export const TrackerView = ({ expenses, onDelete, onEdit }: Props) => {
 
   return (
     <section>
-      <h2 className="text-base sm:text-lg font-semibold text-gray-900 mb-3">Expense History</h2>
-
       {/* Tabs — scrollable on very small screens */}
       <div className="flex gap-1.5 sm:gap-2 mb-4 bg-white rounded-2xl p-1.5 shadow-sm overflow-x-auto">
         {TABS.map(({ key, label }) => (
@@ -101,11 +99,15 @@ export const TrackerView = ({ expenses, onDelete, onEdit }: Props) => {
               <div key={key} className="bg-white rounded-2xl shadow-sm overflow-hidden">
                 {/* Period Header */}
                 <div className="flex items-center justify-between px-3 sm:px-4 py-2.5 sm:py-3 bg-gray-50 border-b border-gray-100">
+                  <span className="text-base sm:text-lg font-semibold text-gray-900">
+                    Expense History
+                  </span>
+
                   <span className="text-xs sm:text-sm font-semibold text-gray-700">
                     {getLabel(key)}
                   </span>
                   <span className="text-xs sm:text-sm font-bold text-indigo-600">
-                    {formatCurrency(periodTotal)}
+                    Total : {formatCurrency(periodTotal)}
                   </span>
                 </div>
 
@@ -135,14 +137,14 @@ export const TrackerView = ({ expenses, onDelete, onEdit }: Props) => {
                         <button
                           onClick={() => onEdit(expense)}
                           aria-label="Edit"
-                          className="text-gray-300 hover:text-indigo-500 hover:bg-indigo-50 text-xs p-1.5 rounded-lg transition cursor-pointer"
+                          className="text-gray-600 hover:text-indigo-500 hover:bg-indigo-50 text-xs p-1.5 rounded-lg transition cursor-pointer"
                         >
                           ✎
                         </button>
                         <button
                           onClick={() => onDelete(expense.id)}
                           aria-label="Delete"
-                          className="text-gray-300 hover:text-red-500 hover:bg-red-50 text-xs p-1.5 rounded-lg transition cursor-pointer"
+                          className="text-gray-600 hover:text-red-500 hover:bg-red-50 text-xs p-1.5 rounded-lg transition cursor-pointer"
                         >
                           ✕
                         </button>
