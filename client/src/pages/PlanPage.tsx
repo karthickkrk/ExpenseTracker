@@ -5,8 +5,16 @@ import { formatCurrency } from "../utils/helpers";
 import type { Task } from "../types/expense";
 
 export const PlanPage = () => {
-  const { tasks, isLoading, plannedTotal, doneTotal, createTask, updateStatus, deleteTask } =
-    useTasks();
+  const {
+    tasks,
+    isLoading,
+    plannedTotal,
+    doneTotal,
+    createTask,
+    updateStatus,
+    updateTaskAmount,
+    deleteTask,
+  } = useTasks();
   const { baseAmount, totalAmount } = useExpenses();
 
   const [title, setTitle] = useState("");
@@ -120,6 +128,7 @@ export const PlanPage = () => {
                     task={task}
                     onToggle={() => updateStatus(task.id, "done")}
                     onDelete={() => deleteTask(task.id)}
+                    onUpdateAmount={(amt) => updateTaskAmount(task.id, amt)}
                   />
                 ))}
               </div>
@@ -142,6 +151,7 @@ export const PlanPage = () => {
                     task={task}
                     onToggle={() => updateStatus(task.id, "yet-to-done")}
                     onDelete={() => deleteTask(task.id)}
+                    onUpdateAmount={(amt) => updateTaskAmount(task.id, amt)}
                   />
                 ))}
               </div>
@@ -157,12 +167,24 @@ const TaskRow = ({
   task,
   onToggle,
   onDelete,
+  onUpdateAmount,
 }: {
   task: Task;
   onToggle: () => void;
   onDelete: () => void;
+  onUpdateAmount: (amount: number) => void;
 }) => {
   const isDone = task.status === "done";
+  const [editing, setEditing] = useState(false);
+  const [amountInput, setAmountInput] = useState(String(task.amount));
+
+  const handleAmountSave = () => {
+    const val = parseFloat(amountInput);
+    if (!isNaN(val) && val > 0) onUpdateAmount(val);
+    else setAmountInput(String(task.amount));
+    setEditing(false);
+  };
+
   return (
     <div
       className={`flex items-center gap-3 p-3 rounded-xl border transition ${isDone ? "bg-gray-50 border-gray-100" : "bg-white border-gray-100"}`}
@@ -187,7 +209,7 @@ const TaskRow = ({
         )}
       </button>
 
-      {/* Title & Amount */}
+      {/* Title */}
       <div className="flex-1 min-w-0">
         <p
           className={`text-sm font-medium truncate ${isDone ? "line-through text-gray-400" : "text-gray-800"}`}
@@ -195,11 +217,40 @@ const TaskRow = ({
           {task.title}
         </p>
       </div>
-      <span
-        className={`text-sm font-semibold shrink-0 ${isDone ? "text-gray-400 line-through" : "text-indigo-600"}`}
-      >
-        {formatCurrency(task.amount)}
-      </span>
+
+      {/* Editable Amount */}
+      {editing ? (
+        <div className="flex items-center gap-1 shrink-0">
+          <input
+            type="number"
+            value={amountInput}
+            min="0"
+            autoFocus
+            onChange={(e) => setAmountInput(e.target.value)}
+            onBlur={handleAmountSave}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") handleAmountSave();
+              if (e.key === "Escape") {
+                setAmountInput(String(task.amount));
+                setEditing(false);
+              }
+            }}
+            className="w-24 px-2 py-1 text-sm border border-indigo-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-400"
+          />
+        </div>
+      ) : (
+        <button
+          onClick={() => !isDone && setEditing(true)}
+          className={`text-sm font-semibold shrink-0 ${
+            isDone
+              ? "text-gray-400 line-through cursor-default"
+              : "text-indigo-600 hover:text-indigo-800 cursor-pointer"
+          }`}
+          title={isDone ? undefined : "Click to edit amount"}
+        >
+          {formatCurrency(task.amount)}
+        </button>
+      )}
 
       {/* Status badge */}
       <span

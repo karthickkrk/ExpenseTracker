@@ -3,6 +3,7 @@ import { useExpenses } from "../hooks/useExpenses";
 import { Summary } from "../components/Summary";
 import { ExpenseForm } from "../components/ExpenseForm";
 import { TrackerView } from "../components/TrackerView";
+import { PlanOverview } from "../components/PlanOverview";
 import type { Expense } from "../types/expense";
 
 export const DashboardPage = () => {
@@ -44,8 +45,8 @@ export const DashboardPage = () => {
         />
       </aside>
 
-      {/* Right — Tracker */}
-      <main className="flex-1 min-w-0">
+      {/* Right — Tracker + Plan Overview */}
+      <main className="flex-1 min-w-0 flex flex-col gap-6">
         {isLoading ? (
           <div className="bg-white rounded-2xl py-16 shadow-sm flex items-center justify-center">
             <p className="text-gray-400 text-sm">Loading expenses...</p>
@@ -53,6 +54,7 @@ export const DashboardPage = () => {
         ) : (
           <TrackerView expenses={expenses} onDelete={deleteExpense} onEdit={handleEdit} />
         )}
+        <PlanOverview />
       </main>
     </div>
   );

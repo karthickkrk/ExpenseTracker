@@ -21,6 +21,13 @@ export const taskApi = {
       body: JSON.stringify({ status }),
     }).then((r) => r.json()),
 
+  updateAmount: (id: string, amount: number): Promise<Task> =>
+    fetch(`${BASE}/${id}/amount`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ amount }),
+    }).then((r) => r.json()),
+
   delete: (id: string): Promise<void> =>
     fetch(`${BASE}/${id}`, { method: "DELETE" }).then(() => undefined),
 };
