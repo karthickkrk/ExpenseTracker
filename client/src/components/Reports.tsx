@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -22,6 +22,8 @@ import {
   getMonthKey,
   getYearKey,
   groupBy,
+  exportCSV,
+  exportPDF,
 } from "../utils/helpers";
 
 ChartJS.register(
@@ -91,6 +93,10 @@ interface Props {
 
 export const Reports = ({ expenses }: Props) => {
   const [tab, setTab] = useState<Tab>("monthly");
+  const [exportOpen, setExportOpen] = useState(false);
+  const exportRef = useRef<HTMLDivElement>(null);
+
+  const filename = `expenses-${tab}-${new Date().toISOString().slice(0, 10)}`;
 
   // --- grouped totals by period ---
   const getPeriodData = () => {
@@ -183,7 +189,63 @@ export const Reports = ({ expenses }: Props) => {
 
   return (
     <section>
-      <h2 className="text-lg font-semibold text-gray-900 mb-3">Reports</h2>
+      <div className="flex items-center justify-between mb-3">
+        <h2 className="text-lg font-semibold text-gray-900">Reports</h2>
+        {expenses.length > 0 && (
+          <div className="relative" ref={exportRef}>
+            <button
+              onClick={() => setExportOpen((o) => !o)}
+              className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-semibold text-indigo-600 border border-indigo-200 rounded-xl hover:bg-indigo-50 transition cursor-pointer"
+            >
+              <svg
+                className="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2}
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"
+                />
+              </svg>
+              Export
+              <svg
+                className={`w-3.5 h-3.5 transition-transform ${exportOpen ? "rotate-180" : ""}`}
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2}
+                viewBox="0 0 24 24"
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            {exportOpen && (
+              <div className="absolute right-0 mt-1 w-36 bg-white rounded-xl shadow-lg border border-gray-100 z-10 overflow-hidden">
+                <button
+                  onClick={() => {
+                    exportCSV(expenses, filename);
+                    setExportOpen(false);
+                  }}
+                  className="w-full text-left px-4 py-2.5 text-sm text-gray-700 hover:bg-indigo-50 hover:text-indigo-600 transition cursor-pointer"
+                >
+                  📄 Export CSV
+                </button>
+                <button
+                  onClick={() => {
+                    exportPDF(expenses, filename);
+                    setExportOpen(false);
+                  }}
+                  className="w-full text-left px-4 py-2.5 text-sm text-gray-700 hover:bg-indigo-50 hover:text-indigo-600 transition cursor-pointer"
+                >
+                  📑 Export PDF
+                </button>
+              </div>
+            )}
+          </div>
+        )}
+      </div>
 
       {/* Tabs */}
       <div className="flex gap-2 mb-5 bg-white rounded-2xl p-1.5 shadow-sm">

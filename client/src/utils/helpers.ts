@@ -46,3 +46,35 @@ export const groupBy = <T>(items: T[], keyFn: (item: T) => string): Record<strin
     (acc[key] ??= []).push(item);
     return acc;
   }, {});
+
+export const exportCSV = (expenses: import("../types/expense").Expense[], filename: string) => {
+  const header = ["Date", "Title", "Category", "Amount (INR)"];
+  const rows = expenses.map((e) => [e.date, e.title, e.category, e.amount.toFixed(2)]);
+  const csv = [header, ...rows].map((r) => r.join(",")).join("\n");
+  const blob = new Blob([csv], { type: "text/csv" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `${filename}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+};
+
+export const exportPDF = async (
+  expenses: import("../types/expense").Expense[],
+  filename: string,
+) => {
+  const { default: jsPDF } = await import("jspdf");
+  const { default: autoTable } = await import("jspdf-autotable");
+  const doc = new jsPDF();
+  doc.setFontSize(14);
+  doc.text("Expense Report", 14, 15);
+  autoTable(doc, {
+    startY: 22,
+    head: [["Date", "Title", "Category", "Amount (INR)"]],
+    body: expenses.map((e) => [e.date, e.title, e.category, e.amount.toFixed(2)]),
+    styles: { fontSize: 10 },
+    headStyles: { fillColor: [99, 102, 241] },
+  });
+  doc.save(`${filename}.pdf`);
+};
