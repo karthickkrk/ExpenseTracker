@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router";
 import { RootLayout } from "./layouts/RootLayout";
 import { DashboardPage } from "./pages/DashboardPage";
 import { ReportsPage } from "./pages/ReportsPage";
+import { PlanPage } from "./pages/PlanPage";
 
 function App() {
   return (
@@ -10,6 +11,7 @@ function App() {
         <Route element={<RootLayout />}>
           <Route index element={<DashboardPage />} />
           <Route path="reports" element={<ReportsPage />} />
+          <Route path="plan" element={<PlanPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>

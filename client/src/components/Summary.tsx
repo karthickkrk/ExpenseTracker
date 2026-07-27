@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import type { Expense, Category } from "../types/expense";
 import { formatCurrency } from "../utils/helpers";
+import { useTasks } from "../hooks/useTasks";
 
 interface Props {
   expenses: Expense[];
@@ -13,6 +14,8 @@ interface Props {
 export const Summary = ({ expenses, total, baseAmount, balance, onSetBaseAmount }: Props) => {
   const [input, setInput] = useState(baseAmount > 0 ? String(baseAmount) : "");
   const [editing, setEditing] = useState(baseAmount === 0);
+  const { doneTotal } = useTasks();
+  const effectiveBalance = balance - doneTotal;
 
   const byCategory = expenses.reduce<Record<string, number>>((acc, e) => {
     acc[e.category] = (acc[e.category] || 0) + e.amount;
@@ -32,8 +35,8 @@ export const Summary = ({ expenses, total, baseAmount, balance, onSetBaseAmount 
     if (e.key === "Enter") handleSave();
   };
 
-  const isOverBudget = baseAmount > 0 && balance < 0;
-  const spentPct = baseAmount > 0 ? Math.min((total / baseAmount) * 100, 100) : 0;
+  const isOverBudget = baseAmount > 0 && effectiveBalance < 0;
+  const spentPct = baseAmount > 0 ? Math.min(((total + doneTotal) / baseAmount) * 100, 100) : 0;
 
   return (
     <div className="flex flex-col gap-3">
@@ -107,7 +110,7 @@ export const Summary = ({ expenses, total, baseAmount, balance, onSetBaseAmount 
             Balance
           </p>
           <p className="text-base sm:text-xl font-bold leading-tight">
-            {baseAmount > 0 ? formatCurrency(balance) : "—"}
+            {baseAmount > 0 ? formatCurrency(effectiveBalance) : "—"}
           </p>
         </div>
 

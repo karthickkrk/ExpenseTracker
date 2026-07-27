@@ -14,3 +14,13 @@ export interface ExpenseFormData {
   category: Category;
   date: string;
 }
+
+export type TaskStatus = "yet-to-done" | "done";
+
+export interface Task {
+  id: string;
+  title: string;
+  amount: number;
+  status: TaskStatus;
+  created_at: string;
+}
